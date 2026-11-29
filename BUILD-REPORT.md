@@ -1,94 +1,94 @@
-# BUILD REPORT — news-image-20261128, v3
+# BUILD REPORT — news-image-20261128, v4
 
-Built fresh in a single session in `~/workspace/makefun/news28/work-v3/`.
-All code and wording authored in this session with write/edit tools; only
-facts were taken from the verified story base in `../STATUS.md`, and the
-LICENSE was copied from the competition kit (authorship-exempt). Nothing
-was submitted; bundling, publishing and submission are the coordinator's
-job.
+Built fresh in a single session in `~/workspace/makefun/news28/work-v4/`.
+All code and copy authored in this session with write/edit tools; story
+facts are the coordinator-verified set for Saturday 28 November 2026
+(STATUS.md + the v4 brief). Nothing was copied from earlier work dirs
+(the kit LICENSE is copied, as permitted).
 
-## What was built
+## Deliverable
 
-- `poster.html` (28,609 B) — the whole page: inline CSS plus hand-drawn
-  inline SVG scenes for the hero and all 12 cards (13 drawn scenes).
-- `entry.png` — rendered from poster.html with the Puppeteer-cache
-  chrome-headless-shell (linux-158.0.8127.36) at `--window-size=1024,1024
+- `entry.png` — **1024×1024**, **356,501 bytes** (limit 1 MiB),
+  sha256 `676966824be7c0d816b3bcadc3ac642ea963f26fbfd45bcbed67f76e89d2b51c`
+- Rendered from `poster.html` with the Puppeteer-cache
+  chrome-headless-shell (linux-158.0.8127.36), `--window-size=1024,1024
   --force-device-scale-factor=1 --hide-scrollbars`.
-  - Size: **1024×1024**, **369,464 bytes** (under the 1 MiB cap)
-  - sha256: **dcfc3a45a1e17e22c84c1fefbeb4e32cd785b4b6802c041c726bb71e9c9369c0**
-- `main.ts` — Node stdlib only, no network. Validates the shipped PNG
-  (PNG signature + ≤1 MiB), copies it to `$MAKEFUN_OUTPUT_DIR/entry.png`
-  (fallback `./out`), chmod 0644.
-- `README.md` — carries the 3 live make.fun badge lines for
-  news-image-20261128 exactly as specified.
-- `LICENSE` — kit copy. `.makefun/owner.json` — wallet
-  5rXEksLRi3R5y87EgzDvYjzuxh5ShKUC7FUjzZihm2Z8.
 
 ## Content
 
-- **39 stories, 12 regions** (East Asia, South Asia, Europe, Oceania,
-  SE Asia, Middle East, North America, S. Atlantic, Latin America,
-  Africa, Space, plus the worldwide ALSO mix).
-- Hero (1): Taiwan local elections, FINAL count — seat blocks for the 22
-  cities/counties (KMT 11, Indep. 1, DPP 10), Taipei bars Chiang (KMT)
-  53.7% vs Shen 45.7%, Yunlin's 173-vote margin, nuclear-free referendum
-  7,434,677–4,557,768, PLA 33 jets + 8 warships note.
-- Cards 2–13: Kunar school blast (CONFIRMED) · Russia 1,246 drones
-  (CLAIM) · Victoria Coalition ends 12 years of Labor (CONFIRMED) ·
-  Crete ~1,000 migrant landings (CONFIRMED) · Myanmar wedding airstrike
-  (REPORTED) · Netanyahu–Eisenkot rotation offer (CONFIRMED) · M5.0 Los
-  Angeles quake (CONFIRMED) · Macy's 100th parade (CONFIRMED) ·
-  Falklands Sea Lion ruling (OFFICIAL) · Palmeiras win Libertadores
-  (OFFICIAL) · Mlambo-Ngcuka state funeral (OFFICIAL) · Tiangong crew
-  handover (OFFICIAL).
-- ALSO 14–39 (26 items, each with source): Kamchatka M6.7, Tirana
-  clashes, Holodomor day, Bryansk, Saudi/Houthi, West Bank, Paris vote
-  push, Saly beach soccer, measles (WHO + Virginia), Wyoming snow,
-  Kazakhstan cyclone, El Niño floods, Honduras bus crash, DR Congo,
-  Algiers elections, Nigeria voting machines, Sarawak nominations,
-  Small Business Saturday, Braves/Mahle, Qatar GP pole, Malinin NHK
-  Trophy, All Blacks 26–8 England, Davis Cup Bologna, Christchurch
-  cricket, France marches 44,500.
-- DATE CHECK excludes, with real dates: Uganda Ebola trial, Black
-  Friday, US bank failure, Nizhyn strike, Kenya cult verdict, German
-  budget, MSF Gaza (all Fri 27) · Pacific Archer (Thu 26) · COP31
-  collapse and Spain votes (Sun 29).
+- **39 stories, 12 regions, 13 drawn scenes** (all inline SVG, no photos,
+  no external assets).
+- Hero (1): Taiwan local elections, FINAL counts — KMT 11 executives
+  incl. Taipei, DPP doubles to 10, independent 1; seat-block chart of all
+  22 cities/counties; Taipei bars Chiang (KMT) 53.7% vs Shen (DPP) 45.7%;
+  Yunlin by 173 votes; nuclear-free referendum 7,434,677–4,557,768;
+  PLA 33 jets + 8 warships in the caption bar.
+- Cards (2–13): Kunar school blast CONFIRMED · Russia 1,246 drones CLAIM ·
+  Victoria Coalition ends Labor CONFIRMED · Crete ~1,000 migrants
+  CONFIRMED · Myanmar wedding strike REPORTED · Netanyahu–Eisenkot
+  CONFIRMED · M5.0 Los Angeles CONFIRMED · Macy's 100th parade CONFIRMED ·
+  Falklands sea court OFFICIAL · Palmeiras Libertadores OFFICIAL ·
+  Mlambo-Ngcuka state funeral OFFICIAL · Tiangong crew handover OFFICIAL.
+- ALSO (14–39): 26 one-line stories with sources, 3 columns.
+- DATE CHECK: 10 other-day items excluded with their real dates
+  (Uganda Ebola trial, Black Friday, US bank failure, Nizhyn strike,
+  Kenya cult verdict, German budget, MSF Gaza — all Fri 27; Pacific
+  Archer Thu 26; COP31 collapse and Spain votes Sun 29).
+- Map: deep-navy world map with fuller continent shapes and numbered
+  pins 1–13 + legend.
 
-## Layout mapping to the reference (current #1 entry design)
+## v4 design changes (vs v3), per the measured-gap analysis
 
-Navy top bar ("THE WORLD IN ONE DAY" / dated-everything note) → centred
-counts kicker → huge serif date headline → red italic dek → "SATURDAY IN
-UTC" strip with 6 timed entries → hero row (wide Taiwan card left with
-scene, black circle badge 1, red LOCAL VOTE tag, seat-block + vote-bar
-data visuals, CONFIRMED chip; "WHERE IT HAPPENED" map panel right with
-pins 1–13 and numbered legend) → 12-card grid, 3 rows of 4, each with
-black circle badge, status chip, black region tag, drawn scene, red key
-figures, ≈UTC source line → ALSO three-column numbered list → DATE CHECK
-box → footer chip legend (OFFICIAL / CONFIRMED / REPORTED / CLAIM) with
-the "≈ approx. time · no market moves on a Saturday · all art drawn"
-note. Cream paper background, serif display type, red/navy/green
-palette, no borders between stories.
+1. Every card scene is a multi-element drawn scene (burst + school +
+   mountains; drones + skyline + searchlights; boat + helicopter + sea;
+   tent + jet + burst; dome + podiums + flags; skyline + seismograph;
+   balloon + skyline + crowd; rig + sea + gulls; pitch + goal + trophy;
+   flag-stripe funeral; station + Earth) in saturated colours.
+2. Hero art is a wide scene across the full hero width (mountain ranges,
+   three jets, sea with two warships, skyline silhouette, ballot box) —
+   no thin-tower Taipei 101.
+3. Heavier ink: 34px hero badge, bold black region tags on every card,
+   dark scene grounds throughout.
+4. Fuller world map (continent shapes, graticule, orbit ring for pin 13).
 
-## Verification
+## Pixel self-check (formula as specified in the brief)
 
-- entry.png is exactly 1024×1024 and 369,464 B ≤ 1 MiB.
-- Double-run: `MAKEFUN_OUTPUT_DIR=/tmp/run1 node main.ts` and
-  `=/tmp/run2` both wrote sha256 dcfc3a45… (identical to the shipped
-  entry.png); output file mode is 644.
-- Viewed the full entry.png: all 39 stories, map pins 1–13 + legend,
-  DATE CHECK (both lines) and the footer legend are inside the frame;
-  nothing clipped. A 300px downscale was also viewed — masthead, date,
-  hero, map, card grid, ALSO block, DATE CHECK and footer all remain
-  legible as structure.
-- Two layout faults found during verification were fixed and re-rendered:
-  the 22 seat blocks initially overflowed the hero text column into the
-  map panel (block size reduced), and the page height initially pushed
-  the ALSO list / DATE CHECK / footer past the bottom edge (type and
-  scene sizes tightened until everything fit).
+Measured on the final `entry.png` with PIL:
 
-## Not verified / notes
+- **Colourful pixels at 300px downscale** (max channel > 40 and
+  (max−min)/max > 0.35): **21.74%** — target ≥ 7.0% ✓
+  (the #1 entry measured 7.3% and v3 5.5% by the same formula)
+- **Dark pixels at full size** (max channel < 90): **17.04%** —
+  target ≥ 8.0% ✓ (#1: 10.5%, v3: 5.7%)
 
-- Kit checker and submission were intentionally NOT run (coordinator's
-  step).
-- The hero's Taipei 101 tower reads slightly rocket-like at small sizes;
-  cosmetic only.
+## Determinism
+
+`main.ts` (Node stdlib only, no network) was run twice into separate
+output dirs. Both outputs are byte-identical to the committed
+`entry.png`:
+
+- run 1 sha256 `676966824be7c0d816b3bcadc3ac642ea963f26fbfd45bcbed67f76e89d2b51c`
+- run 2 sha256 `676966824be7c0d816b3bcadc3ac642ea963f26fbfd45bcbed67f76e89d2b51c`
+- output mode 0644 in both runs; PNG-signature and ≤1 MiB checks pass.
+
+## Visual verification
+
+Full-size and 300px downscale both viewed. All 39 stories, map pins
+1–13, the DATE CHECK box and the footer chip legend are inside the
+frame; at 300px every card scene still reads as a distinct coloured
+picture. Three overflow iterations were fixed during the build (hero
+restructured into text + data columns; card copy trimmed; type tightened)
+— the final render has no clipped content.
+
+## Honest notes
+
+- Card scenes ended at 48px of a ~160px card (~30% of card height)
+  rather than the full ~40% first attempted: with 39 stories, a 26-item
+  ALSO list, DATE CHECK and footer in a fixed 1024px frame, 40% scenes
+  overflowed the page. The saturation/contrast targets from the analysis
+  are nonetheless exceeded by ~3× (colour) and ~2× (dark) — see the
+  pixel self-check above.
+- Pin 7 (Jerusalem) sits close to pin 5 (Crete) on the map; both remain
+  individually legible at full size.
+- Not done here (coordinator's steps): bundling, kit check, publishing,
+  submission.
