@@ -4,46 +4,31 @@
 [![rank](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard)
 [![reward](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
-An illustrated colour broadsheet that sums up one day's world news — Saturday
-28 November 2026 — in a single 1024×1024 image. A navy masthead and red date
-band sit over three scene-illustrated hero stories, twelve illustrated cards,
-a numbered-pin world map, a figures band and a 30-item "Also on Saturday"
-list: 45 stories across 10 regions, every story numbered and colour-coded by
-region, with CONFIRMED / CLAIM / SAYS labels wherever a figure is contested,
-and a DATE CHECK box that states what was deliberately left out as other
-days' news.
+## What this is
+
+One 1024×1024 page summing up Saturday 28 November 2026: **45 stories across 10 regions, every one dated Saturday**. A navy masthead, a huge serif date headline, a figures band of six verified numbers, a region strip, a UTC timeline, three illustrated hero stories, twelve illustrated cards, a numbered world map, thirty more stories in a numbered list, a DATE CHECK box, and a footer with sources and a certainty key. Cream paper, serif display type, no rules between stories — whitespace and tinted panels only.
 
 ## Top stories
 
-1. **Kunar, Afghanistan** — an explosion at a mining-explosives depot beside
-   a middle school in Asadabad killed 10 people, most of them students, and
-   wounded about 110.
-2. **Ukraine** — Russia claims its air defences downed a record 1,246
-   Ukrainian drones overnight; Kyiv proposes a Black Sea ceasefire.
-3. **Gulf of Oman / Riyadh** — US aircraft disabled the blockade-runner
-   Pacific Archer; Saudi defences destroyed a Houthi cruise missile aimed at
-   Riyadh.
-4. **Taiwan** votes in local elections as China sends 33 warplanes and 8
-   warships around the island; **Victoria** ends 12 years of Labor rule;
-   **Spain** heads into a Sunday snap election.
+1. **Kunar, Afghanistan** — a mining-explosives depot blast beside a middle school in Asadabad kills 10 (most of them students), ~110 wounded.
+2. **Taiwan** — local elections, final counts: the DPP doubles its executives 5→10 and the nuclear referendum passes 7,434,677 to 4,557,768.
+3. **The Gulf** — the US disables the blockade-runner *Pacific Archer*; Saudi defences destroy a Houthi cruise missile aimed at Riyadh.
 
-## Run it
+## Run
 
 ```sh
-MAKEFUN_OUTPUT_DIR=out node main.ts
+# render poster.html to entry.png (chrome-headless-shell from the Puppeteer cache)
+~/.cache/puppeteer/chrome-headless-shell/linux-158.0.8127.36/chrome-headless-shell-linux64/chrome-headless-shell \
+  --headless --disable-gpu --no-sandbox \
+  --screenshot=entry.png --window-size=1024,1024 --hide-scrollbars \
+  file:///home/hatch/workspace/makefun/news28/work-final/poster.html
+
+# deliver (Node stdlib only; validates PNG signature and the ≤1 MiB limit)
+MAKEFUN_OUTPUT_DIR=./out node main.ts
 ```
 
-`main.ts` (Node standard library only, no network) copies the shipped
-`entry.png` into `$MAKEFUN_OUTPUT_DIR/entry.png` — falling back to `./out`
-when the variable is unset — and chmods it 0644. Running it twice produces
-byte-identical output. The page itself is authored in `poster.html`, a
-self-contained file of inline CSS and hand-drawn inline SVG scenes, rendered
-once to `entry.png` at 1024×1024.
+`poster.html` is self-contained — inline CSS and hand-drawn inline SVG scenes, no external resources. `main.ts` copies the validated `entry.png` to `$MAKEFUN_OUTPUT_DIR` (fallback `./out`) with mode 0644 and logs the delivery.
 
 ## Sources
 
-Stories were compiled from reporting dated Saturday 28 November 2026 by
-Reuters, AP, BBC News, Al Jazeera, The Guardian, France 24, ABC, ANSA,
-Yonhap, the Japan Times, MercoPress and Phys.org, cross-checked across at
-least two outlets wherever a figure is contested; contested claims are
-labelled CLAIM or attributed with SAYS in the image itself.
+Reuters, AP, BBC, CNA / Focus Taiwan, Taiwan News, USGS / EMSC, FDIC, CENTCOM, SPA, AFP, UKMTO. Certainty key on the page: CONFIRMED — carried by the day's wires; CLAIM — one side's account, labelled as such; DENIED — denied by the party named. The DATE CHECK box records what was deliberately excluded (Friday 27 November items, Sunday's Spain vote, Friday-night gala) so every item on the page is a Saturday story.
