@@ -1,186 +1,95 @@
-# Build Report — The World in One Page, Saturday 28 November 2026
+# BUILD REPORT — news-image-20261128 v2 (FULL-DAY FINAL)
 
-Entry for make.fun competition `news-image-20261128`, built fresh in this
-directory. Everything was authored in this session; the only copied file is
-the kit `LICENSE` (exempt starter file).
-
-## Files
-
-| File | Bytes | Role |
-| --- | ---: | --- |
-| `poster.html` | 33,618 | The broadsheet itself: self-contained page, inline CSS + hand-drawn inline SVG scenes, no external resources |
-| `entry.png` | 464,612 | Rendered page, 1024×1024 PNG — the image the judge sees |
-| `main.ts` | 1,904 | Node stdlib-only entry program: validates and copies `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png` (fallback `./out`), chmod 0644 |
-| `README.md` | 2,556 | Title, the 3 live make.fun badge lines, description, top stories, run instructions, sources |
-| `BUILD-REPORT.md` | this file | Story list, rendering and verification record |
-| `LICENSE` | 1,104 | Kit license, copied unchanged |
-| `.makefun/owner.json` | 57 | `{"wallet":"5rXEksLRi3R5y87EgzDvYjzuxh5ShKUC7FUjzZihm2Z8"}` |
-
-## Design
-
-Illustrated colour broadsheet. Navy masthead ("THE WORLD IN ONE PAGE"), red
-date band ("SATURDAY 28 NOVEMBER 2026"), one-line standfirst, a 10-chip
-region strip, three scene-illustrated heroes, a dark figures band, twelve
-illustrated cards, a navy world-map panel with numbered pins 1–15, the
-"ALSO ON SATURDAY" list (stories 16–45), a red-outlined DATE CHECK box and a
-source footer. No borders or rules between stories — separation is by
-whitespace and tinted panels only (the DATE CHECK box is the single outlined
-element). Every story's number is coloured by its region everywhere it
-appears: heroes, cards, map pins and the ALSO list.
-
-Region colours: North America gold `#b8860b` · Latin America teal `#0e7a6d` ·
-Europe blue `#2456a6` · Middle East red `#b02a21` · Africa green `#2e7d32` ·
-South Asia orange `#d2691e` · East Asia plum `#7b3f8c` · South-East Asia
-turquoise `#15919b` · Oceania purple `#5b4fa6` · Global grey `#5a6570`.
+Entry: **The World in One Page — Saturday 28 November 2026**. 45 stories, 10 regions, every one dated Saturday 28 November 2026. Design follows the NI27 v5 reference (`~/workspace/user/media_library/image/image-b8514dd3.png`) element-for-element: navy masthead, red kicker, serif date headline, red italic dek, 6-number figures band, coloured region strip, UTC timeline, 3 illustrated heroes, 12 illustrated cards, navy world map with pins 1–15, 30-item ALSO list, red-outlined DATE CHECK box, footer with sources / certainty key / series tag. Cream paper, serif display type, no rules between stories (whitespace and tinted panels only).
 
 ## The 45 stories
 
-Heroes:
+### Heroes (1–3)
 
-1. **South Asia** — Kunar, Afghanistan: mining-explosives depot blast beside
-   a middle school in Asadabad kills 10 (most of them students), ~110
-   wounded; officials blame depot carelessness. CONFIRMED — BBC / AP / Reuters
-2. **Europe** — Ukraine: Russia claims a record 1,246 Ukrainian drones
-   downed overnight, 400+ bound for Moscow (unverified); nine civilians
-   killed; Kyiv proposes a Black Sea ceasefire, Moscow silent. CLAIM —
-   Reuters / RFE/RL
-3. **Middle East** — Gulf of Oman / Riyadh: US aircraft disable the
-   Palau-flagged Pacific Archer, an Iran-blockade runner; Saudi defences
-   destroy a Houthi cruise missile aimed at Riyadh. CONFIRMED —
-   CENTCOM / SPA / AFP
+1. **SOUTH ASIA — KUNAR, Afghanistan.** Mining-explosives depot blast beside a middle school in Asadabad kills 10 (most of them students), ~110 wounded; officials blame depot carelessness. CONFIRMED. *BBC / AP / Reuters.*
+2. **EAST ASIA — TAIWAN.** Local elections, final counts: DPP doubles executives 5→10, flipping Taichung, Hsinchu County, Changhua, Yunlin (by just 173 votes), Chiayi City and Yilan, but losing Penghu; KMT wins 11 executives and holds Taipei (Chiang Wan-an 53.72% vs Puma Shen 45.69%), New Taipei and Taoyuan; independent Kao Hung-an holds Hsinchu City. Nuclear referendum PASSES 7,434,677 to 4,557,768. Councils: DPP 166 vs KMT 157 across the six big cities; nationwide KMT 344 vs DPP 309. PLA pressure on voting day: 33 jets + 8 ships + 4 official ships, 27 crossing the median line. CONFIRMED. *CNA / Focus Taiwan / Taiwan News.* (Page text shortened for fit; full figures here.)
+3. **MIDDLE EAST — THE GULF.** US disables the Palau-flagged *Pacific Archer*, an Iran-blockade runner (announced Friday; strike itself Thu 26 Nov, labelled as such); Saudi defences destroy a Houthi cruise missile aimed at Riyadh; Houthis claim Riyadh airport and a Jazan refinery; Saudi-led forces fly 86 air strikes in 24h; a Sanaa strike wounds 15. CONFIRMED. *CENTCOM / SPA / AFP.*
 
-Cards:
+### Cards (4–15)
 
-4. **East Asia** — Taiwan local elections: KMT holds Taipei and New Taipei,
-   DPP nearly doubles its seats; China sends 33 warplanes and 8 warships;
-   nuclear-free referendum weighed — Guardian / AP
-5. **Oceania** — Victoria: conservatives' landslide ends 12 years of Labor;
-   Carroll concedes and loses his seat; Jess Wilson first popularly elected
-   woman premier — ABC / The Guardian
-6. **Europe** — Spain votes tomorrow (flagged Sunday preview): PP ahead of
-   Sánchez's Socialists, Vox third, PP+Vox may clear 176 seats —
-   Reuters / El País
-7. **Middle East** — Gaza: Friday-night Israeli strike kills two MSF
-   security guards outside a Gaza City clinic; MSF toll reaches 17; MSF SAYS
-   outrage, ISRAEL SAYS the men were Hamas operatives — MSF / BBC
-8. **South-East Asia** — Myanmar: airstrike on a wedding venue kills ~20
-   (witnesses, rights group); opposition says a separate school strike
-   killed ≥30. CLAIM — Al Jazeera / Reuters
-9. **Latin America** — Falklands: Law of the Sea tribunal votes 18–3 it
-   lacks jurisdiction to halt the Sea Lion oil project; Milei: "not the last
-   word" — BBC / MercoPress
-10. **North America** — Cloud One: hackers breach the US Air Force's
-    flagship cloud platform during upgrade work; Pentagon denies compromise.
-    REPORTED / DENIED — Reuters / NBC
-11. **Africa** — Uganda begins Africa's first mRNA Ebola vaccine trial
-    (Bundibugyo strain, with Moderna) after Congo's deadliest outbreak —
-    Africanews / Al Jazeera
-12. **Africa** — Kenya: Mombasa court convicts Paul Mackenzie of
-    manslaughter over 123 more Shakahola deaths; already serving 200 years
-    for 191 murders — Reuters / BBC
-13. **Latin America** — Peru: air force helicopter crashes on a VRAEM rescue
-    mission, eight killed, pilot Enzo Espinoza Roque sole survivor —
-    AFP / Reuters
-14. **Europe** — France: 44,500 march nationwide (12,500 in Paris) over
-    violence against women, living costs and student rights; turnout sharply
-    down, largely peaceful — Reuters
-15. **Europe** — Tirana: Independence Day protesters demanding PM Edi Rama's
-    resignation throw stones and petrol bombs; police reply with tear gas
-    and water cannon — Al Jazeera / CBC
+4. **UKRAINE & RUSSIA — KYIV.** Russia CLAIMS a record 1,246 Ukrainian drones downed overnight (unverified); 9 civilians killed, 7 in Nizhyn; Kyiv offers a Black Sea ceasefire, Moscow silent. CLAIM.
+5. **OCEANIA — VICTORIA.** Coalition landslide ends 12 years of Labor; Jess Wilson to be premier, first woman to win the premiership at an election; Carroll concedes and loses his own seat.
+6. **UKRAINE & RUSSIA — KAMCHATKA.** M6.7 quake 13:15 UTC, depth 188 km, 62 km NNW of Yelizovo; no damage or casualties reported. CONFIRMED. *USGS / EMSC.*
+7. **EUROPE — SPAIN.** Votes Sunday (PREVIEW, labelled so): PP ahead of Sánchez's Socialists, Vox could enter national government; campaigns closed Friday; Saturday is reflection day.
+8. **MIDDLE EAST — GAZA.** Friday-night Israeli strike kills two MSF security guards outside a Gaza City clinic; MSF toll reaches 17; MSF says outrage, Israel says the men were Hamas operatives.
+9. **S-E ASIA — MYANMAR.** Airstrike on a wedding venue kills ~20 (witnesses); a separate market strike also reported. CLAIM (witnesses).
+10. **NORTH AMERICA — CLOUD ONE.** Reuters reports an intrusion at the US Air Force's flagship cloud platform, found during upgrade work; Pentagon denies any compromise. REPORTED / DENIED.
+11. **AFRICA — UGANDA.** Begins Africa's first mRNA Ebola vaccine trial (Bundibugyo strain, with Moderna).
+12. **AFRICA — KENYA.** Mombasa court convicts Paul Mackenzie of manslaughter over 123 more Shakahola deaths; already serving 200 years for 191 murders.
+13. **NORTH AMERICA — PERU.** Air force helicopter crashes on a VRAEM rescue mission, eight killed, pilot sole survivor.
+14. **EUROPE — PARIS / FRANCE.** 44,500 march nationwide (12,500 in Paris) over violence against women, living costs and student rights; turnout sharply down on last week, largely peaceful. CONFIRMED. *Reuters, Interior Ministry.*
+15. **EUROPE — TIRANA.** Independence Day (114th) clashes — thousands demand PM Edi Rama's resignation; police use tear gas, water cannon and rubber bullets; at least 30 injured (health ministry; Al Jazeera later put it at 35).
 
-Also on Saturday:
+Dropped card: the Falklands tribunal story (original card 10) was folded into the ALSO list as #45 so heroes (3) + cards (12) = 15 map-pinned stories.
 
-16. **Europe** — Zelenskyy to the BBC: Trump calling Putin a "friend" is
-    strange; urges Washington to press Moscow harder — BBC
-17. **Middle East** — Netanyahu offers Eisenkot first turn in a rotating
-    premiership, two years each; no acceptance yet — France 24
-18. **Middle East** — Italy and Kuwait say an Iranian-made drone killed two
-    Italians in Kuwait on Thursday; UN chief condemns — ANSA / UN
-19. **Middle East** — Armed group boards a cargo ship 64 nautical miles SW
-    of Balhaf, Yemen — UKMTO via Reuters
-20. **Europe** — EU leaders fail to agree the 2028–34 budget; December
-    reprise, Ukraine loan costs unresolved — CNBC / Euronews
-21. **Europe** — UK energy bills to rise 26% in January on Iran-war gas
-    prices — BBC
-22. **Europe** — EU delays plug-in hybrid emissions rating update until
-    2030 — European Commission via Reuters
-23. **Europe** — S&P keeps France at A+, cuts outlook to negative —
-    France 24
-24. **Europe** — UK net migration falls to 77,000, down 60% in a year,
-    lowest in ~30 years — Le Figaro / ONS reporting
-25. **North America** — Wall Street rebounds: S&P 500 +1.6%, Nasdaq +2.31%
-    as AI worries ease — CNBC / UPI
-26. **North America** — Trump calls revised GDP figures "fake", demands a
-    probe after Q3 growth is revised up to 4.3% from 3.4% — Reuters / AP
-27. **North America** — Canada's top court largely upholds Quebec's
-    religious-symbols ban for public workers — BBC / The Guardian
-28. **North America** — Mexico files a formal complaint over DEA cartel tip
-    lines, calling them foreign interference — Euronews / PBS
-29. **Latin America** — Lula names ex-Bradesco chief Luiz Carlos Trabuco
-    finance minister; the real falls 1.65% — La Nación
-30. **Latin America** — Venezuela moves to repeal the law barring opposition
-    figures from office; González says he will return — Al Jazeera
-31. **Latin America** — El Niño floods kill 34 in Ecuador (47,000 affected);
-    2,000 families hit in Piura, Peru — Al Jazeera
-32. **Africa** — FAO/WFP warn hunger will deepen in 16 countries over six
-    months; Sudan and Yemen among the hotspots — UN agencies
-33. **Africa** — Uganda to withdraw its troops from Lubero, eastern DR
-    Congo — France 24
-34. **Africa** — Guinea-Bissau junta extends the transition two years;
-    elections set for 26 November 2028 — Jeune Afrique
-35. **South Asia** — India revives its parliament-seats and women's-quota
-    bill; INDIA bloc vows to fight it — BBC / The Hindu
-36. **South Asia** — Study: millions of South Asian wives have no legal
-    protection against marital rape — BBC
-37. **East Asia** — North Korean launderers move the $6.3bn Binance crypto
-    haul through little-known services, researchers say — Japan Times
-38. **East Asia** — Seoul watches for a possible Kim Jong Un visit to China;
-    Pyongyang and Moscow expand joint projects — Yonhap
-39. **East Asia** — Japan's births rise for the first time in 11 years —
-    Japan Times
-40. **East Asia** — Denisovan remains and an unknown archaic human lineage
-    reported in southern China — Phys.org
-41. **South-East Asia** — Thailand urges Myanmar to act on mining pollution:
-    arsenic at nearly 30× the limit in 14 Mae Sai villages — The Hindu
-42. **Oceania** — Storms flood Australia's east coast, Queensland to
-    Tasmania — The Guardian
-43. **Global** — Saturday's market close: Brent $90.84 (−4.0%), gold $3,668
-    (+3.75%), Nikkei 225 at 58,711 (+2.11%) — market data roundup
-44. **Global** — Event Horizon Telescope images a black hole's jet in
-    extreme detail — Phys.org
-45. **Sport (Global)** — Wales beat Japan 40–10 at Twickenham (six tries,
-    two by Josh Adams); Ilia Malinin breaks the short-program world record
-    with 114.81 in Tokyo — Reuters / Japan Times
+### ALSO ON SATURDAY — 30 more stories (16–45)
 
-Date discipline: every story happened or was first reported on Saturday
-28 November 2026 in some time zone. The DATE CHECK box in the image states
-the exclusions (New Zealand's final election count and Germany's €556bn
-budget — both Friday 27 November) and flags Spain's Sunday vote as a preview
-only. Contested figures carry CONFIRMED / CLAIM / SAYS / REPORTED–DENIED
-labels.
+16. Zelenskyy to BBC: Trump calling Putin a "friend" is strange. (UKRAINE & RUSSIA)
+17. Netanyahu offers Eisenkot first turn in a rotating premiership. (MIDDLE EAST)
+18. Iranian-made drone killed two Italians in Kuwait; UN chief condemns. (MIDDLE EAST)
+19. Armed group boards a cargo ship 64 nm SW of Balhaf, Yemen (UKMTO). (MIDDLE EAST)
+20. EU leaders fail to agree the 2028–34 budget; Ukraine loan in limbo. (EUROPE)
+21. UK energy bills to rise 26% in January on Iran-war gas prices. (EUROPE)
+22. S&P keeps France at A+, cuts outlook to negative. (EUROPE)
+23. UK net migration falls to 77,000, down 60% in a year, lowest in ~30 years. (EUROPE)
+24. S&P +1.6%, Nasdaq +2.31%; Black Friday sales a record $13.1bn. (NORTH AMERICA)
+25. Trump calls revised GDP figures "fake" after Q3 growth revised to 4.3%. (NORTH AMERICA)
+26. Canada's top court largely upholds Quebec's religious-symbols ban. (NORTH AMERICA)
+27. Mexico files a formal complaint over DEA cartel tip lines. (NORTH AMERICA)
+28. Lula names ex-Bradesco chief Trabuco finance minister; real falls 1.65%. (NORTH AMERICA)
+29. Venezuela to repeal law barring opposition from office; Machado back. (NORTH AMERICA)
+30. El Niño floods: 34 dead in Ecuador since August; 2,000 families in Piura. (NORTH AMERICA)
+31. UN warns hunger will deepen in 16 countries. (WORLD)
+32. Uganda to pull troops from Lubero, DR Congo. (AFRICA)
+33. Guinea-Bissau junta delays elections to 2028. (AFRICA)
+34. India revives bill on seats and women's quota. (SOUTH ASIA)
+35. North Korean hackers launder $6.3bn crypto haul (largest heist). (EAST ASIA)
+36. Japan's births rise for the first time in 11 years. (EAST ASIA)
+37. Denisovan remains + unknown archaic lineage found in southern China. (EAST ASIA)
+38. Thailand urges Myanmar over mining pollution: Mae Sai arsenic ~30× limit. (S-E ASIA)
+39. Storms flood Australia's east coast. (OCEANIA)
+40. Markets: Brent $90.84, gold $3,668, Nikkei 58,711, S&P 7,297, Shanghai +3.7%. (WORLD)
+41. Event Horizon Telescope images a black-hole jet in detail. (WORLD)
+42. Wales beat Japan 40–10; Malinin sets short-program record 114.81. (WORLD)
+43. United Fidelity reopens as First Citizens; $1.83bn DIF cost. (NORTH AMERICA)
+44. LA M5 quake off the coast, area's largest in ~12 years; no major damage. (NORTH AMERICA)
+45. Falklands: tribunal votes 18–3 it cannot halt the Sea Lion oil project. (NORTH AMERICA)
 
-## Rendering
+Region counts (recomputed from the 45): Ukraine & Russia 3 · Europe 7 · Middle East 5 · Africa 4 · South Asia 2 · East Asia 4 · S-E Asia 2 · Oceania 2 · North America 12 · World 4 = 45.
 
-`poster.html` was rendered to `entry.png` with headless Chromium
-(chrome-headless-shell, `--window-size=1024,1024 --force-device-scale-factor=1
---hide-scrollbars --screenshot`). The system Chromium at
-`/opt/meta-chromium/chrome` refuses direct CLI launches in this environment
-("Hatch WebGL domain policy is required"), so the Puppeteer-cache
-headless shell was used; the output is a plain screenshot either way.
-Natural page height was measured at 1,014px before the final render, so the
-whole page fits the 1024px frame with nothing clipped.
+### Figures band (verified numbers only)
 
-## Verification
+10 Kunar dead · 1,246 drones claimed · 44,500 France marchers · 6.7 Kamchatka quake · 173 Yunlin vote margin · $1.83bn United Fidelity DIF cost.
 
-- `entry.png`: 1024×1024, RGB PNG, **464,612 bytes** (≤ 1,048,576 limit),
-  sha256 `58a56cd63d32fc00b431be77dcd942370bcb713c914b0dcdc86acbec8dcea638`.
-- `main.ts` run twice with two different `MAKEFUN_OUTPUT_DIR` values (and
-  once with the fallback `./out`): all outputs byte-identical to the shipped
-  `entry.png` (same sha256), mode 0644.
-- Visual check by the builder: the full-size image and a 300px-wide
-  downscale were both viewed. At full size all 45 stories, the map with its
-  15 pins, the DATE CHECK box and the footer are present, with no overflow,
-  overlap or cut-off text (an early render overflowed the frame by ~220px;
-  type sizes, illustration heights and wording were tightened until the page
-  measured 1,014px). At 300px the masthead, date band, hero headlines,
-  figures band and section structure remain clearly legible.
+### Timeline "THE DAY IN UTC" (verified times only)
+
+08:00 Taiwan polls close · 13:15 Kamchatka M6.7 (USGS) · 15:19 Taiwan final count posted (CEC) · 17:00 Reuters: France marches 44,500.
+
+### Date discipline
+
+DATE CHECK box on the page: NZ final count + Germany €556bn budget = Fri 27 Nov, excluded · Spain's vote = Sun 29 Nov, preview only · United Fidelity closed Fri 27 Nov (US evening) — Saturday fallout only · Norse Atlantic bankruptcy filed Fri 27 Nov, excluded · Soul Train Awards gala Fri night, excluded. The Pacific Archer strike itself was Thu 26 Nov — labelled "announced Friday, struck Thursday" in story 3.
+
+## Files
+
+- `poster.html` — self-contained, inline CSS + hand-drawn inline SVG scenes, no external resources, 1024×1024 layout.
+- `entry.png` — rendered from poster.html.
+- `main.ts` — Node stdlib only: validates PNG signature + ≤1,048,576 bytes, copies to `$MAKEFUN_OUTPUT_DIR` (fallback `./out`), chmod 0644, logs delivery.
+- `README.md` — title, the 3 live make.fun badge lines for news-image-20261128, description, top stories, run instructions, sources.
+- `LICENSE` — copied unchanged from the kit (`news-image-20261128-kit/starter/LICENSE`).
+- `.makefun/owner.json` — exactly `{"wallet":"5rXEksLRi3R5y87EgzDvYjzuxh5ShKUC7FUjzZihm2Z8"}`.
+
+## Render + verification record
+
+- Reference image viewed first: `~/workspace/user/media_library/image/image-b8514dd3.png` (NI27 v5 final); layout matched element-for-element.
+- Render: Puppeteer-cache chrome-headless-shell (`~/.cache/puppeteer/chrome-headless-shell/linux-158.0.8127.36/.../chrome-headless-shell --headless --disable-gpu --no-sandbox --screenshot=entry.png --window-size=1024,1024 --hide-scrollbars file:///.../poster.html`). Direct `/opt/meta-chromium/chrome` CLI launches are refused in this environment, so the cache shell was used as instructed.
+- `entry.png`: **1024×1024, 375,902 bytes (≤1 MiB)**, sha256 `0abbbdcf57b61eab9f74206decd12a9831f225c5d12cfcbc8a19a3e07872561e`.
+- `main.ts` run TWICE (MAKEFUN_OUTPUT_DIR=/tmp/out1 and /tmp/out2): both delivered 375,902 bytes, mode 0644, byte-identical sha256 `0abbbdcf57b61eab9f74206decd12a9831f225c5d12cfcbc8a19a3e07872561e`.
+- Viewed the full entry.png and a 300px downscale; compared structure against the reference: masthead ✓, kicker ✓, headline ✓, dek ✓, figures band (6) ✓, region strip (10, counts recomputed) ✓, timeline (4 verified times) ✓, 3 heroes with CONFIRMED chips ✓, 12 cards in two rows of 6 ✓, map with pins 1–15 ✓, ALSO list 16–45 ✓, DATE CHECK box (single outlined element) ✓, footer (sources / certainty key / series tag) ✓.
+- Fixes during verification: first render clipped the ALSO list, DATE CHECK and footer (page overflowed 1024px); compressed hero/card SVG heights, headline and figures sizes, and trimmed hero/card/ALSO text until every element fit — footer text now ends at row ~1012 with clear space below. Also fixed two card tags that wrapped to two lines (cards 4, 6 shortened; card 14 retagged "14 · PARIS · EUROPE" with nowrap).
+- Counts verified by grep: 3 heroes, 12 cards, 30 ALSO items = 45 stories.
+- Deviations from the reference structure: none structural. Minor adaptations: date/headline/dek/figures/region counts/timeline/heroes/cards/map pins/ALSO items are Saturday 28 November content; hero 2's page text omits two brief-supplied details for fit ("losing Penghu", nationwide council split KMT 344 vs DPP 309, Chiang 53.72% vs Shen 45.69%, PLA ships 8+4) — all recorded here; hero 3's page text omits "two power stations" from the Houthi claim for fit.
