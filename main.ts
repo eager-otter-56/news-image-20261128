@@ -1,30 +1,45 @@
-// main.ts — deliver entry.png for make.fun news-image-20261128 (v2 final).
-// Node stdlib only. Validates the PNG, copies it to $MAKEFUN_OUTPUT_DIR
-// (fallback ./out), chmod 0644, logs the delivery.
-import { readFileSync, writeFileSync, mkdirSync, chmodSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
+// news-image-20261128 — "The World in One Day", Saturday 28 November 2026.
+//
+// The entry is a single self-contained page (poster.html) rendered once to
+// entry.png at build time. This program's only job at run time is to place
+// that PNG where the harness expects it: $MAKEFUN_OUTPUT_DIR/entry.png.
+// Node standard library only, no network, fully deterministic — the bytes
+// written are exactly the bytes shipped, on every run.
+
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createHash } from "node:crypto";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const src = join(here, "entry.png");
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(here, "out");
-const out = join(outDir, "entry.png");
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const MAX_BYTES = 1024 * 1024; // 1 MiB competition limit
 
-const buf = readFileSync(src);
-const PNG_SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-if (!buf.subarray(0, 8).equals(PNG_SIG)) {
-  console.error("entry.png: bad PNG signature");
-  process.exit(1);
+function main(): void {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const source = join(here, "entry.png");
+
+  if (!existsSync(source)) {
+    throw new Error(`entry.png not found next to main.ts (${source})`);
+  }
+
+  // Sanity-check the payload before shipping it anywhere: it must really be
+  // a PNG and it must fit inside the competition's 1 MiB cap.
+  const payload = readFileSync(source);
+  if (payload.length > MAX_BYTES) {
+    throw new Error(`entry.png is ${payload.length} bytes, over the 1 MiB limit`);
+  }
+  if (payload.length < PNG_SIGNATURE.length ||
+      !payload.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
+    throw new Error("entry.png does not start with a PNG signature");
+  }
+
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "out");
+  mkdirSync(outDir, { recursive: true });
+  const target = join(outDir, "entry.png");
+
+  copyFileSync(source, target);
+  chmodSync(target, 0o644);
+
+  console.log(`wrote ${target} (${payload.length} bytes)`);
 }
-if (buf.length > 1048576) {
-  console.error(`entry.png: ${buf.length} bytes exceeds 1 MiB limit`);
-  process.exit(1);
-}
-const sha = createHash("sha256").update(buf).digest("hex");
-console.log(`entry.png: ${buf.length} bytes, sha256 ${sha}`);
-mkdirSync(outDir, { recursive: true });
-writeFileSync(out, buf);
-chmodSync(out, 0o644);
-const st = statSync(out);
-console.log(`delivered ${out} (${st.size} bytes, mode 0644)`);
+
+main();
