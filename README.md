@@ -1,8 +1,8 @@
 # The World in One Day — Saturday 28 November 2026
 
-![make.fun competition](https://make.fun/api/competitions/news-image-20261128/badge)
-![make.fun entry](https://make.fun/api/competitions/news-image-20261128/entry-badge)
-![make.fun](https://make.fun/badge)
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
 
 One page that sums up a whole day of world news: Saturday 28 November 2026,
 drawn as an illustrated broadsheet in a single 1024×1024 image.
