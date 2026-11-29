@@ -1,34 +1,54 @@
-# The World in One Page — Saturday 28 November 2026
+# The World in One Day — Saturday 28 November 2026
 
-[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
-[![rank](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard)
-[![reward](https://make.fun/badge/news-image-20261128/eager-otter-56/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
+![make.fun competition](https://make.fun/api/competitions/news-image-20261128/badge)
+![make.fun entry](https://make.fun/api/competitions/news-image-20261128/entry-badge)
+![make.fun](https://make.fun/badge)
 
-## What this is
+One page that sums up a whole day of world news: Saturday 28 November 2026,
+drawn as an illustrated broadsheet in a single 1024×1024 image.
 
-One 1024×1024 page summing up Saturday 28 November 2026: **45 stories across 10 regions, every one dated Saturday**. A navy masthead, a huge serif date headline, a figures band of six verified numbers, a region strip, a UTC timeline, three illustrated hero stories, twelve illustrated cards, a numbered world map, thirty more stories in a numbered list, a DATE CHECK box, and a footer with sources and a certainty key. Cream paper, serif display type, no rules between stories — whitespace and tinted panels only.
+A navy top bar and a big serif date headline sit over a "Saturday in UTC"
+timeline strip. The hero story — Taiwan's local elections, with the final
+count shown as seat blocks and Taipei vote-share bars — shares the top row
+with a "Where it happened" world map whose numbered pins match the picture
+numbers. Below are twelve more illustrated stories, each with a drawn scene,
+a status chip (OFFICIAL / CONFIRMED / REPORTED / CLAIM), the key figures in
+red and a source line with an approximate UTC time. A three-column "Also on
+Saturday" list brings the total to 39 stories across 12 regions, and a
+DATE CHECK box states plainly which tempting stories were left out because
+they belong to Friday 27 or Sunday 29 November.
 
 ## Top stories
 
-1. **Kunar, Afghanistan** — a mining-explosives depot blast beside a middle school in Asadabad kills 10 (most of them students), ~110 wounded.
-2. **Taiwan** — local elections, final counts: the DPP doubles its executives 5→10 and the nuclear referendum passes 7,434,677 to 4,557,768.
-3. **The Gulf** — the US disables the blockade-runner *Pacific Archer*; Saudi defences destroy a Houthi cruise missile aimed at Riyadh.
+1. **Taiwan** — final local-election count: KMT keeps Taipei and 11 posts,
+   the DPP doubles to 10 executives, one independent; the nuclear-free
+   referendum passes 7,434,677–4,557,768, and Yunlin is decided by 173 votes.
+2. **Kunar, Afghanistan** — an explosives-store blast beside a school in
+   Asadabad kills 10 and hurts about 110.
+3. **Ukraine war** — Russia claims a record 1,246 Ukrainian drones downed
+   overnight, labelled CLAIM because it is one side's unverified account.
+4. **Victoria, Australia** — the Coalition ends 12 years of Labor rule;
+   **Crete** sees about 1,000 migrant landings in a day; a **M5.0 quake**
+   shakes Los Angeles; **Palmeiras** win the Libertadores final 1–0.
 
-## Run
+## Run it
 
 ```sh
-# render poster.html to entry.png (chrome-headless-shell from the Puppeteer cache)
-~/.cache/puppeteer/chrome-headless-shell/linux-158.0.8127.36/chrome-headless-shell-linux64/chrome-headless-shell \
-  --headless --disable-gpu --no-sandbox \
-  --screenshot=entry.png --window-size=1024,1024 --hide-scrollbars \
-  file:///home/hatch/workspace/makefun/news28/work-final/poster.html
-
-# deliver (Node stdlib only; validates PNG signature and the ≤1 MiB limit)
-MAKEFUN_OUTPUT_DIR=./out node main.ts
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-`poster.html` is self-contained — inline CSS and hand-drawn inline SVG scenes, no external resources. `main.ts` copies the validated `entry.png` to `$MAKEFUN_OUTPUT_DIR` (fallback `./out`) with mode 0644 and logs the delivery.
+`main.ts` (Node standard library only, no network) checks that the shipped
+`entry.png` is a real PNG within the 1 MiB limit, copies it into
+`$MAKEFUN_OUTPUT_DIR/entry.png` (falling back to `./out` when the variable
+is unset) and chmods it 0644. Two runs write byte-identical output. The
+page itself lives in `poster.html` — a self-contained file of inline CSS
+and hand-drawn inline SVG scenes — rendered once to `entry.png` at
+1024×1024.
 
 ## Sources
 
-Reuters, AP, BBC, CNA / Focus Taiwan, Taiwan News, USGS / EMSC, FDIC, CENTCOM, SPA, AFP, UKMTO. Certainty key on the page: CONFIRMED — carried by the day's wires; CLAIM — one side's account, labelled as such; DENIED — denied by the party named. The DATE CHECK box records what was deliberately excluded (Friday 27 November items, Sunday's Spain vote, Friday-night gala) so every item on the page is a Saturday story.
+Every story happened, or was first reported, on Saturday 28 November 2026
+and is credited in the image to its wire or official source (Reuters, AP,
+AFP, Al Jazeera, ABC, the Guardian, USGS, CNA/Focus Taiwan, Times of
+Israel, FIFA and others). Contested figures carry the CLAIM or REPORTED
+chip; the footer explains each chip.
